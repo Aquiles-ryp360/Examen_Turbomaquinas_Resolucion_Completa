@@ -17,6 +17,9 @@
 \usepackage{hyperref}
 \geometry{margin=2.5cm}
 
+\definecolor{unapBlue}{RGB}{0,63,122}
+\definecolor{unapGold}{RGB}{174,126,37}
+
 \sisetup{
   input-decimal-markers = {.,},
   output-decimal-marker = {.},
@@ -38,13 +41,108 @@
 
 \begin{document}
 
-\title{Resolución Completa de Examen de Turbomáquinas}
-\author{}
-\date{}
-\maketitle
+\pagenumbering{gobble}
+\newgeometry{top=1.25cm,bottom=1.35cm,left=1.8cm,right=1.8cm}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
 
+\noindent
+\begin{minipage}[c]{0.18\textwidth}
+  \centering
+  \includegraphics[height=2.35cm,keepaspectratio]{../imagenes/logo_unap.png}
+\end{minipage}%
+\begin{minipage}[c]{0.64\textwidth}
+  \centering
+  {\large\bfseries\color{unapBlue} UNIVERSIDAD NACIONAL DEL ALTIPLANO DE PUNO\par}
+  \vspace{0.12cm}
+  {\small\bfseries FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS\par}
+  \vspace{0.10cm}
+  {\small\bfseries ESCUELA PROFESIONAL DE INGENIERÍA MECÁNICA ELÉCTRICA\par}
+\end{minipage}%
+\begin{minipage}[c]{0.18\textwidth}
+  \centering
+  \includegraphics[height=2.35cm,keepaspectratio]{../imagenes/logo_mecanica.png}
+\end{minipage}
+
+\vspace{0.30cm}
+{\color{unapGold}\rule{\textwidth}{1.3pt}}
+
+\vspace{0.35cm}
+{\large\bfseries\color{unapBlue} SOLUCIONARIO ACADÉMICO\par}
+\vspace{0.28cm}
+
+\setlength{\fboxrule}{0.9pt}
+\setlength{\fboxsep}{10pt}
+\fcolorbox{unapBlue}{unapBlue!4}{%
+  \begin{minipage}{0.88\textwidth}
+    \centering
+    {\LARGE\bfseries Resolución Completa de Examen\par}
+    \vspace{0.12cm}
+    {\LARGE\bfseries de Turbomáquinas\par}
+  \end{minipage}%
+}
+
+\vspace{0.30cm}
+
+% Símbolo técnico central: rodete radial y triángulo de velocidades.
+\begin{tikzpicture}[>=Latex,scale=0.67]
+  \draw[line width=1.0pt,fill=unapBlue!4] (0,0) circle (2.25);
+  \draw[line width=1.0pt,fill=white] (0,0) circle (0.68);
+  \foreach \a in {0,45,...,315}{
+    \draw[line width=1.5pt,unapBlue]
+      (\a:2.20) .. controls ({\a+10}:1.78) and ({\a+24}:1.10) .. ({\a+31}:0.70);
+  }
+  \draw[-{Latex[length=3mm]},line width=1.3pt,unapGold] (0,2.65) arc (90:165:2.65);
+  \node[unapGold,font=\small\bfseries] at (-2.55,2.25) {rotación};
+  \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black]
+    (3.2,0.95)--(2.10,0.65) node[midway,above] {flujo};
+  \node[unapBlue,font=\bfseries] at (0,-2.70) {RODETE CENTRÍFUGO};
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+\begin{tabular}{@{}>{\bfseries\color{unapBlue}}r@{\hspace{0.55cm}}l@{}}
+Asignatura: & Turbomáquinas \\
+Documento: & Resolución completa de examen \\
+Especialidad: & Ingeniería Mecánica Eléctrica \\
+\end{tabular}
+
+\vspace{0.30cm}
+
+\setlength{\fboxrule}{0.7pt}
+\setlength{\fboxsep}{8pt}
+\fcolorbox{unapGold}{white}{%
+  \begin{minipage}{0.88\textwidth}
+    \centering
+    {\bfseries\color{unapBlue} INTEGRANTES\par}
+    \vspace{0.15cm}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{@{}c@{\hspace{0.65cm}}l@{}}
+      \toprule
+      \textbf{Código} & \textbf{Apellidos y nombres} \\
+      \midrule
+      227417 & CCALLA QUISPE CARLOS MARTIN \\
+      228468 & SIGUAYRO COILA DILMAR HUMBERTO \\
+      227420 & RIVERA QUISPE ABEL YOVANI \\
+      228447 & MAMANI GALINDO RENZO GABRIEL \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}%
+}
+
+\vfill
+{\color{unapGold}\rule{0.42\textwidth}{0.9pt}}\par
+\vspace{0.12cm}
+{\large\bfseries Puno, Perú\par}
+{\large\bfseries 2026\par}
+\end{titlepage}
+\restoregeometry
+
+\pagenumbering{roman}
 \tableofcontents
 \newpage
+\pagenumbering{arabic}
 
 \section*{Introducción}
 \addcontentsline{toc}{section}{Introducción}
