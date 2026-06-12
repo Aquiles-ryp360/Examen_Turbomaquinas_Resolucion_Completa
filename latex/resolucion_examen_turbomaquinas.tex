@@ -12,7 +12,7 @@
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tikz}
-\usetikzlibrary{babel}
+\usetikzlibrary{babel,arrows.meta,positioning}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \geometry{margin=2.5cm}
@@ -228,14 +228,43 @@ salida.
 No hay cálculo numérico posible. El trazado vectorial conceptual es:
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.05]
-  \draw[->,thick] (0,0)--(3.4,0) node[right] {$\vb U_1$};
-  \draw[->,thick,blue!70!black] (3.4,0)--(1.25,2.25) node[above] {$\vb W_1$};
-  \draw[->,thick,red!70!black] (0,0)--(1.25,2.25) node[above left] {$\vb C_1$};
-  \draw[very thick,blue!45!black] (2.65,-0.35) .. controls (2.3,0.55) and (1.8,1.55) .. (1.25,2.25);
-  \node[blue!45!black] at (2.85,1.15) {álabe móvil};
-  \draw[very thick,red!45!black] (-0.25,-0.35) .. controls (0.25,0.55) and (0.8,1.55) .. (1.25,2.25);
-  \node[red!45!black] at (-0.45,1.2) {estator};
+\begin{tikzpicture}[>=Latex,font=\small]
+  % Geometría conceptual del paso estator--rotor
+  \begin{scope}[shift={(-4.3,0)}]
+    \node[font=\bfseries] at (1.8,2.65) {Orientación de los álabes};
+    \draw[very thick,red!70!black]
+      (0.1,-1.25) .. controls (0.55,-0.25) and (1.15,0.65) .. (1.85,1.55);
+    \draw[very thick,red!70!black]
+      (0.85,-1.25) .. controls (1.30,-0.25) and (1.90,0.65) .. (2.60,1.55);
+    \draw[very thick,blue!70!black]
+      (3.10,-1.20) .. controls (2.85,-0.25) and (2.42,0.72) .. (1.85,1.55);
+    \draw[very thick,blue!70!black]
+      (3.85,-1.20) .. controls (3.60,-0.25) and (3.17,0.72) .. (2.60,1.55);
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black]
+      (0.85,-0.75)--(2.15,1.05) node[midway,left=2pt,fill=white,inner sep=1pt] {$\vb C_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,blue!70!black]
+      (3.40,-0.80)--(2.15,1.05) node[midway,right=2pt,fill=white,inner sep=1pt] {$\vb W_1$};
+    \node[red!70!black] at (0.85,-1.55) {álabes fijos};
+    \node[blue!70!black] at (3.35,-1.55) {álabes móviles};
+    \node[align=center] at (2.05,-2.25) {Tangencia en ambos bordes:\\salida fija y entrada móvil};
+  \end{scope}
+
+  % Triángulo de velocidades separado para evitar superposiciones
+  \begin{scope}[shift={(2.0,-0.15)}]
+    \node[font=\bfseries] at (1.55,2.80) {Triángulo de entrada};
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (3.3,0);
+    \coordinate (B) at (1.15,2.10);
+    \draw[-{Latex[length=3mm]},line width=1.2pt] (O)--(A)
+      node[midway,below=5pt] {$\vb U_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,blue!70!black] (A)--(B)
+      node[midway,right=5pt,fill=white,inner sep=1pt] {$\vb W_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black] (O)--(B)
+      node[midway,left=5pt,fill=white,inner sep=1pt] {$\vb C_1$};
+    \draw[dashed,gray] (B)--(1.15,0);
+    \node[align=center] at (1.65,-0.72)
+      {$\vb C_1=\vb U_1+\vb W_1$};
+  \end{scope}
 \end{tikzpicture}
 \caption{Criterio de orientación del estator para entrada sin choque.}
 \end{figure}
@@ -284,37 +313,55 @@ Las directrices deben entregar $\vb C_1$ con la inclinación de $20^\circ$ presc
 No se suministran módulos de velocidad; sólo corresponde construcción geométrica:
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.82]
-  \draw[thick] (0,0) circle (2.6);
-  \draw[thick] (0,0) circle (1.0);
-  \draw[->,very thick] (0,3.15) arc (90:150:3.15);
-  \node at (-2.25,2.9) {giro antihorario};
-  \foreach \a in {0,45,...,315}{
-    \draw[very thick,blue!55!black]
-    (\a:2.55) .. controls ({\a+12}:2.05) and ({\a+25}:1.45) .. ({\a+30}:1.02);
-  }
-  \draw[->,red!70!black,thick] (4.0,1.3)--(2.55,1.3) node[midway,above] {flujo de entrada};
-  \draw[->,red!70!black,thick] (0.3,-1.0)--(0.3,-0.15) node[midway,right] {salida};
-  \node at (0,-3.25) {Rotor centrípeto: periferia $\rightarrow$ centro};
+\begin{tikzpicture}[>=Latex,font=\small]
+  % Rotor Francis en proyección radial
+  \begin{scope}[shift={(-3.8,0)}]
+    \node[font=\bfseries] at (0,3.25) {Rotor Francis centrípeto};
+    \draw[line width=1pt,fill=blue!3] (0,0) circle (2.35);
+    \draw[line width=1pt,fill=white] (0,0) circle (0.82);
+    \foreach \a in {0,45,...,315}{
+      \draw[line width=1.4pt,blue!65!black]
+      (\a:2.30) .. controls ({\a+10}:1.88) and ({\a+24}:1.25) .. ({\a+31}:0.84);
+    }
+    \draw[-{Latex[length=3mm]},line width=1.2pt] (0,2.75) arc (90:165:2.75);
+    \node[align=center] at (-2.75,2.55) {rotación\\antihoraria};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black]
+      (3.35,1.10)--(2.15,0.72);
+    \node[red!70!black,align=left] at (3.15,1.62) {entrada desde\\las directrices};
+    \node[teal!70!black,align=center] at (0,0) {salida\\axial};
+    \node[align=center] at (0,-2.95) {Periferia $\longrightarrow$ centro};
+  \end{scope}
 
   % Triángulo de entrada
-  \begin{scope}[shift={(6.1,1.4)}]
-    \draw[->,thick] (0,0)--(2.6,0) node[right] {$\vb U_1$};
-    \draw[->,thick,blue!70!black] (2.6,0)--(0.9,-1.8) node[below] {$\vb W_1$};
-    \draw[->,thick,red!70!black] (0,0)--(0.9,-1.8) node[left] {$\vb C_1$};
-    \draw (2.05,0) arc (180:226:0.55);
-    \node at (1.75,-0.48) {$\beta_1$};
-    \node at (1.2,0.65) {Entrada};
+  \begin{scope}[shift={(2.15,1.05)}]
+    \node[font=\bfseries] at (1.50,2.15) {Entrada};
+    \coordinate (O1) at (0,0);
+    \coordinate (A1) at (3.0,0);
+    \coordinate (B1) at (0.95,-1.65);
+    \draw[-{Latex[length=3mm]},line width=1.2pt] (O1)--(A1)
+      node[midway,above=5pt] {$\vb U_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,blue!70!black] (A1)--(B1)
+      node[pos=0.68,right=8pt,fill=white,inner sep=1pt] {$\vb W_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black] (O1)--(B1)
+      node[midway,left=5pt,fill=white,inner sep=1pt] {$\vb C_1$};
+    \draw (2.35,0) arc (180:218:0.65);
+    \node at (2.20,-0.42) {$\beta_1=30^\circ$};
   \end{scope}
 
   % Triángulo de salida
-  \begin{scope}[shift={(6.1,-2.0)}]
-    \draw[->,thick] (0,0)--(1.8,0) node[right] {$\vb U_2$};
-    \draw[->,thick,blue!70!black] (1.8,0)--(1.8,-1.65) node[below] {$\vb W_2$};
-    \draw[->,thick,red!70!black] (0,0)--(1.8,-1.65) node[left] {$\vb C_2$};
-    \draw (1.4,0)--(1.4,-0.4)--(1.8,-0.4);
-    \node at (1.2,-0.65) {$\beta_2=90^\circ$};
-    \node at (0.9,0.65) {Salida};
+  \begin{scope}[shift={(2.45,-2.15)}]
+    \node[font=\bfseries] at (1.20,1.05) {Salida};
+    \coordinate (O2) at (0,0);
+    \coordinate (A2) at (2.35,0);
+    \coordinate (B2) at (2.35,-1.65);
+    \draw[-{Latex[length=3mm]},line width=1.2pt] (O2)--(A2)
+      node[midway,above=5pt] {$\vb U_2$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,blue!70!black] (A2)--(B2)
+      node[midway,right=5pt] {$\vb W_2$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black] (O2)--(B2)
+      node[midway,left=5pt,fill=white,inner sep=1pt] {$\vb C_2$};
+    \draw (1.95,0)--(1.95,-0.40)--(2.35,-0.40);
+    \node[left] at (1.91,-0.50) {$\beta_2=90^\circ$};
   \end{scope}
 \end{tikzpicture}
 \caption{Esquema conceptual del rotor Francis y sus triángulos de velocidades.}
@@ -599,18 +646,53 @@ $\vb W_1$ corta el borde de ataque y produce incidencia.
 
 \subsubsection*{Cálculos}
 Esquema cualitativo:
-\begin{verbatim}
-Giro conveniente:                 Giro inconveniente:
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+  % Panel de giro conveniente
+  \begin{scope}[shift={(-5.0,0)}]
+    \draw[rounded corners,fill=green!3,draw=green!45!black] (0,-2.25) rectangle (4.8,2.45);
+    \node[font=\bfseries,green!40!black] at (2.4,2.05) {Giro conveniente};
+    \coordinate (O) at (0.55,0);
+    \coordinate (A) at (3.85,0);
+    \coordinate (B) at (1.70,1.45);
+    \draw[-{Latex[length=3mm]},line width=1.2pt] (O)--(A)
+      node[midway,below=4pt] {$\vb U_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black] (O)--(B)
+      node[midway,left=4pt] {$\vb C_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,blue!70!black] (A)--(B)
+      node[midway,right=4pt,fill=green!3,inner sep=1pt] {$\vb W_1$};
+    \draw[line width=2pt,blue!45!black]
+      (3.87,-0.18) .. controls (3.50,0.38) and (2.70,1.05) .. (1.92,1.67);
+    \node[blue!45!black] at (3.75,1.20) {álabe};
+    \node[green!40!black,align=center] at (2.4,-1.55)
+      {$\vb W_1$ tangente: $i\simeq0$\\entrada sin choque};
+  \end{scope}
 
- C1                                C1
-  \                                 \
-   \ W1, tangente al alabe          \ W1, incide contra el alabe
------> U1                        <----- U1
-    ) canal                           ) canal
-
-Condicion: Y > 0 y entrada       Consecuencia: choque, separacion
-sin incidencia.                  y menor eficiencia.
-\end{verbatim}
+  % Panel de giro inconveniente
+  \begin{scope}[shift={(0.35,0)}]
+    \draw[rounded corners,fill=red!3,draw=red!55!black] (0,-2.25) rectangle (4.8,2.45);
+    \node[font=\bfseries,red!55!black] at (2.4,2.05) {Giro inconveniente};
+    \coordinate (O') at (2.85,0);
+    \coordinate (A') at (0.65,0);
+    \coordinate (B') at (3.75,1.45);
+    \draw[-{Latex[length=3mm]},line width=1.2pt] (O')--(A')
+      node[midway,below=4pt] {$\vb U_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,red!70!black] (O')--(B')
+      node[midway,right=4pt] {$\vb C_1$};
+    \draw[-{Latex[length=3mm]},line width=1.2pt,blue!70!black] (A')--(B')
+      node[midway,above=5pt,fill=red!3,inner sep=1pt] {$\vb W_1$};
+    \draw[line width=2pt,blue!45!black]
+      (0.67,-0.18) .. controls (0.30,0.38) and (0.12,1.05) .. (0.10,1.67);
+    \draw[-{Latex[length=2.5mm]},orange!80!black,thick]
+      (1.25,0.30) arc (15:68:0.65);
+    \node[orange!80!black] at (1.95,0.58) {incidencia};
+    \node[red!55!black,align=center] at (2.4,-1.55)
+      {$\vb W_1$ corta el álabe\\choque y separación};
+  \end{scope}
+\end{tikzpicture}
+\caption{Comparación cualitativa de los dos sentidos posibles de rotación.}
+\end{figure}
 
 \subsubsection*{Resultado}
 \resultado{\text{Debe elegirse el giro que haga }\vb W_1
@@ -695,20 +777,41 @@ Como $p_a>p_b$, el movimiento secundario cercano a las paredes es $a\rightarrow 
 centro del canal aparece el retorno $b\rightarrow a$, cerrando una celda vortical.
 
 \subsubsection*{Cálculos}
-\begin{verbatim}
-        zona a: mayor presion                  zona b: menor presion
-      +--------------------- canal ---------------------+
-pared |  a  =======================================> b  | pared
-      |       ---> flujo secundario en la pared         |
-      |             <--- retorno en el nucleo           |
-      |  a  =======================================> b  |
-      +-------------------------------------------------+
-
-             Celda cerrada de vortice secundario
-\end{verbatim}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+  \draw[line width=1.2pt,fill=gray!4] (-4.6,-2.05) rectangle (4.6,2.05);
+  \draw[line width=5pt,gray!35] (-4.55,1.98)--(4.55,1.98);
+  \draw[line width=5pt,gray!35] (-4.55,-1.98)--(4.55,-1.98);
+  \node[red!70!black,font=\bfseries,align=center] at (-4.0,2.55)
+    {zona $a$\\$p_a$ mayor};
+  \node[blue!70!black,font=\bfseries,align=center] at (4.0,2.55)
+    {zona $b$\\$p_b$ menor};
+  \draw[-{Latex[length=3mm]},line width=1.4pt,red!65!blue]
+    (-3.75,1.55)--(3.75,1.55)
+    node[midway,below=4pt,fill=gray!4,inner sep=1pt] {flujo próximo a la pared};
+  \draw[-{Latex[length=3mm]},line width=1.4pt,red!65!blue]
+    (-3.75,-1.55)--(3.75,-1.55)
+    node[midway,above=4pt,fill=gray!4,inner sep=1pt] {flujo próximo a la pared};
+  \draw[-{Latex[length=3mm]},line width=1.4pt,teal!70!black]
+    (3.55,0)--(-3.55,0)
+    node[midway,above=5pt,fill=gray!4,inner sep=1pt] {retorno en el núcleo};
+  \draw[-{Latex[length=2.5mm]},thick,orange!85!black]
+    (3.70,1.42) .. controls (4.25,1.0) and (4.25,0.45) .. (3.60,0.10);
+  \draw[-{Latex[length=2.5mm]},thick,orange!85!black]
+    (-3.60,0.10) .. controls (-4.25,0.45) and (-4.25,1.0) .. (-3.70,1.42);
+  \draw[-{Latex[length=2.5mm]},thick,orange!85!black]
+    (3.60,-0.10) .. controls (4.25,-0.45) and (4.25,-1.0) .. (3.70,-1.42);
+  \draw[-{Latex[length=2.5mm]},thick,orange!85!black]
+    (-3.70,-1.42) .. controls (-4.25,-1.0) and (-4.25,-0.45) .. (-3.60,-0.10);
+  \node[rotate=90,gray!55!black] at (-4.95,0) {pared};
+  \node[rotate=90,gray!55!black] at (4.95,0) {pared};
+\end{tikzpicture}
+\caption{Patrón cualitativo del flujo secundario debido a $p_a>p_b$.}
+\end{figure}
 
 \subsubsection*{Resultado}
-\resultado{\text{Cerca de paredes: }a\rightarrow b;qquad
+\resultado{\text{Cerca de paredes: }a\rightarrow b;\qquad
 \text{en el núcleo: }b\rightarrow a.}
 
 \subsubsection*{Discusión}
